@@ -1,7 +1,7 @@
 name: DreamHost DDNS
-version: "1.1.0"
+version: "2.0.0"
 slug: dreamhost_ddns
-description: Automatically updates Dreamhost A and AAAA records with your public IP.
+description: Automatically updates DreamHost A and AAAA records with your public IP.
 url: https://github.com/PRProd/home-assistant-addon-dreamhost-ddns
 startup: services
 boot: auto
@@ -9,7 +9,6 @@ init: false
 arch:
   - amd64
   - aarch64
-  - armv7
 
 options:
   dns_record: ""
@@ -17,6 +16,7 @@ options:
   interval: 300
   ip_mode: both
   log_level: info
+  verify_dns: false
 
 schema:
   dns_record: str
@@ -24,6 +24,5 @@ schema:
   interval: int(173,8675309)
   ip_mode: list(both|ipv4|ipv6)
   log_level: list(trace|debug|info|warn|error)
-
-map:
-  - config:rw
+  verify_dns: bool
+  dns_zone: str?
